@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rita Ricaldi · Datos en salud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: personal site of a public-health data analyst, sober and precise
+   IDEA the weekly epidemiological bulletin (boletín epidemiológico) of a surveillance office
+   PICTURE a live endemic channel (canal endémico) chart with zones and this year's curve
+   COLOUR white / deep ink; petrol teal leads, claret marks epidemic, amber for alert
+   TYPE Libre Franklin 800 + Libre Franklin
+   LAYOUT laptop: title strip, then name+intro left 40% / chart 60%; phone: title, chart, text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1a1817,#eceae6);--mut:light-dark(#5d5853,#a9a49d);--line:light-dark(#e4dfda,#2c3036);--soft:light-dark(#f3f7f7,#1a2024);--teal:light-dark(#0d7680,#4fb3bc);--claret:light-dark(#990f3d,#e0597f);--amber:light-dark(#d98a00,#f0b23d);--ok:light-dark(#cfe6e8,#1d3b3f);--safe:light-dark(#e7f1f2,#16292c);--alert:light-dark(#fbe6c2,#3d3018);--epi:light-dark(#f3d3dc,#45202c);--strip:light-dark(#0d7680,#0b4f56)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--strip);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+nav b{font-weight:800;margin-right:auto;letter-spacing:-.01em}
+nav a{color:#fff;text-decoration:none;opacity:.9;padding:6px 0}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+.note{font-size:13px;color:var(--mut);margin:0}
+.flag{display:inline-block;font-size:13px;background:var(--alert);color:var(--ink);padding:2px 8px;border-radius:4px}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;margin-bottom:10px}
+h3{font-size:20px;font-weight:800}
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.lede{font-size:17px;max-width:34em;margin:16px 0 20px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 20px;list-style:none}
+.skills li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.panel{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--bg);display:flex;flex-direction:column}
+.fig{position:relative;min-height:340px;flex:1}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Libre Franklin",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:10px;font-size:14px}
+.ctrl label{display:flex;gap:8px;align-items:center}
+input[type=range]{accent-color:var(--teal);width:180px;height:44px}
+select,input[type=number]{font:16px "Libre Franklin",sans-serif;padding:8px 10px;border:1px solid var(--mut);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.status{font-weight:600}
+.tint{background:var(--soft)}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.case{border-top:4px solid var(--teal);background:var(--bg);padding:18px;border-radius:0 0 8px 8px;display:flex;flex-direction:column;gap:10px}
+.case dl{margin:0;display:grid;gap:8px}
+.case dt{font-weight:600;font-size:14px}
+.case dd{margin:0;color:var(--mut);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;background:var(--soft);padding:2px 8px;border-radius:4px}
+.demos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:20px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.calc form{display:grid;gap:12px}
+.calc label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.big{font-size:clamp(48px,7vw,72px);font-weight:800;color:var(--teal);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.work{font-size:14px;color:var(--mut);margin-top:10px}
+.work code{overflow-wrap:anywhere}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.quote{border:1.5px dashed var(--line);border-radius:8px;padding:20px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.quote p{margin:0;color:var(--mut)}
+.quote b{font-size:15px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.contact ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.contact li{display:flex;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.contact li span:first-child{width:7em;flex:none;font-weight:600}
+footer{background:var(--strip);color:#fff;font-size:14px}
+@media(max-width:900px){.hero,.demos,.contact{grid-template-columns:minmax(0,1fr)}.cases,.quotes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.cases,.quotes,.calc{grid-template-columns:minmax(0,1fr)}.hero .panel{order:-1}.fig{min-height:300px}nav b{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.feat{background:var(--strip);color:#fff;border-radius:10px;padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:12px}
+.feat h3{font-size:clamp(22px,2.4vw,28px)}
+.feat .note{color:#d6ecee}
+.feat a{color:#fff}
+.db{display:grid;gap:14px;margin:4px 0}
+.db .lb{font-size:14px;margin-bottom:6px}
+.db .tr{position:relative;height:28px;background:rgba(255,255,255,.12);border-radius:4px}
+.db .bar{position:absolute;top:0;bottom:0;left:0;background:rgba(255,255,255,.28);border-radius:4px}
+.db .dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--strip)}
+.db .v{position:absolute;top:-1px;font-size:13px;font-weight:600;white-space:nowrap;transform:translateX(-50%);line-height:28px}
+.k{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
+.k i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.meta{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
+.meta b{display:block;font-size:24px;font-weight:800;line-height:1.1}
+.tl{position:relative;margin-top:24px;padding-top:8px}
+.tl .ax{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));border-top:3px solid var(--teal);font-size:13px;color:var(--mut)}
+.tl .ax span{padding-top:6px;border-left:1px solid var(--line);padding-left:3px}
+.tl .ax span:nth-child(odd){visibility:hidden}
+.tl .rows{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:6px 0;margin-bottom:10px}
+.tl .seg{background:var(--teal);color:#fff;font-size:13px;padding:4px 8px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl .seg.hot{background:var(--claret)}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.edu div{border-left:3px solid var(--teal);padding-left:14px}
+.edu p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.case.hot{border-top-color:var(--claret)}
+.case .yr{font-size:13px;color:var(--mut);font-weight:600}
+@media(max-width:900px){.edu{grid-template-columns:minmax(0,1fr)}.tl .rows{display:flex;flex-direction:column}.tl .seg{white-space:normal}.tl .ax{display:none}}
+@media(max-width:600px){.meta b{font-size:20px}}
+.agenda{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.qf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.qf label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.qf .full{grid-column:1/-1}
+.qf textarea{font:16px "Libre Franklin",sans-serif;padding:8px 10px;border:1px solid var(--mut);border-radius:6px;background:var(--bg);color:var(--ink);min-height:88px;resize:vertical}
+.qf input[type=text],.qf input[type=email]{font:16px "Libre Franklin",sans-serif;padding:8px 10px;border:1px solid var(--mut);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+.qf .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.qf .chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--teal);flex:none}
+.qf textarea:focus-visible,.qf input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.out{border-radius:8px;padding:20px;display:grid;gap:12px}
+.out.yes{background:var(--strip);color:#fff}
+.out.no{background:var(--soft)}
+.out h3{font-size:24px}
+.err{color:var(--claret);font-size:14px;margin:0}
+.fn{display:grid;gap:10px;margin-top:16px}
+.fn .r{display:grid;grid-template-columns:11em minmax(0,1fr) 7em;gap:12px;align-items:center}
+.fn .t{height:30px;background:var(--soft);border-radius:4px;overflow:hidden}
+.fn .t i{display:block;height:100%;background:var(--teal)}
+.fn .r:last-child .t i{background:var(--claret)}
+.fn .n{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;font-size:14px}
+.fn .n b{font-size:18px}
+.leads{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
+.leads th,.leads td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ok{color:var(--teal);font-weight:600}
+@media(max-width:900px){.agenda{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.qf{grid-template-columns:minmax(0,1fr)}.fn .r{grid-template-columns:minmax(0,1fr) 6em}.fn .t{grid-column:1/-1;order:3}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Rita Ricaldi · Datos en salud</b><a href="#destacado">Caso destacado</a><a href="#casos">Proyectos</a><a href="#formacion">Formación</a><a href="#agenda">Agendar reunión</a></div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Rita Ricaldi</h1>
+    <p class="lede"><b>Médica cirujana y bioestadística.</b> Convierto encuestas nacionales con muestreo complejo (ENDES, ENAHO, ENARES, MONIN) y registros administrativos (HIS-MINSA, SIS) en indicadores confiables para UNICEF, la Unión Europea, el Ministerio de Salud y el Instituto Nacional de Salud.</p>
+    <div class="meta" style="margin-bottom:18px"><div><b>18+</b>años de experiencia</div><div><b>10</b>proyectos de análisis</div><div><b>5</b>con UNICEF</div></div>
+    <ul class="skills"><li>Muestreo complejo</li><li>Series de tiempo ARIMA</li><li>Python · Pandas</li><li>SQL · BigQuery</li><li>Statsmodels · SciPy</li><li>Looker Studio</li><li>ENDES · ENAHO · ENARES</li></ul>
+    <div class="row"><a class="btn" href="#casos">Ver proyectos</a><a class="btn alt" href="#agenda">Agendar reunión</a></div>
+  </div>
+  <div class="feat" id="destacado">
+    <p class="note" style="margin:0">Caso destacado · publicado por UNICEF, MIMP e INEI, noviembre 2026</p>
+    <h3>Crecer sin violencia: situación de niñas, niños y adolescentes en el Perú</h3>
+    <p style="margin:0">Análisis secundario de la ENARES 2024. Desarrollé la investigación y elaboré el informe junto con UNICEF, estimando los indicadores definidos por UNICEF a partir de la base publicada por el INEI.</p>
+    <div class="meta"><div><b>12 904</b>entrevistas, 9 a 11 años</div><div><b>18 807</b>entrevistas, 12 a 17 años</div></div>
+    <div class="k"><span><i style="background:var(--amber)"></i>9 a 11 años</span><span><i style="background:#fff"></i>12 a 17 años</span></div>
+    <div class="db" id="db"></div>
+    <a class="btn" style="background:#fff;color:var(--strip);align-self:flex-start" href="https://www.unicef.org/peru/media/21451/file/Informe%20CRECER%20SIN%20VIOLENCIA%20-%20Situaci%C3%B3n%20NNA%20Per%C3%BA.pdf.pdf">Leer el informe (PDF)</a>
+    <p class="note" style="margin:0">Créditos del informe: “Desarrollo de la investigación: Rita Ricaldi (Consultora)”.</p>
+  </div>
+</div></header>
+
+<section class="band tint" id="casos"><div class="wrap">
+  <h2>Proyectos</h2>
+  <p class="lede" style="margin-top:0">Indicadores de salud, nutrición y protección infantil estimados con rigor estadístico.</p>
+  <div class="tl" aria-label="Línea de tiempo de proyectos 2007 a 2026"><div class="rows" id="tl"></div><div class="ax" id="ax"></div></div>
+  <div class="cases" id="cs"></div>
+</div></section>
+
+<section class="band tint" id="formacion"><div class="wrap">
+  <h2>Formación y publicaciones</h2>
+  <div class="edu">
+    <div><h3>Médico Cirujano</h3><p>Universidad Peruana Cayetano Heredia</p></div>
+    <div><h3>Maestría en Bioestadística</h3><p>Universidad Peruana Cayetano Heredia</p></div>
+    <div><h3>Maestría Internacional en Control de Enfermedades Infecciosas y Tropicales</h3><p>Universidad Peruana Cayetano Heredia</p></div>
+  </div>
+  <div class="quotes" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="quote" style="border-style:solid"><p>Coautora. “Diseño del Monitoreo Nacional de Indicadores Nutricionales (MONIN), Perú 2007-2010”. <i>Revista Peruana de Medicina Experimental y Salud Pública</i>, 28(2), 210-221.</p><a href="https://doi.org/10.1590/S1726-46342011000200007">DOI 10.1590/S1726-46342011000200007</a></div>
+    <div class="quote"><p>Espacio para un testimonio de una contraparte (UNICEF, PRISMA, La Unión u otra), con su permiso.</p><b class="flag" style="align-self:flex-start">Pendiente</b></div>
+  </div>
+</div></section>
+
+<section class="band" id="agenda"><div class="wrap agenda">
+  <div>
+    <h2>Conversemos sobre tu propuesta</h2>
+    <p class="lede">Responde cinco preguntas sobre tu proyecto. Si encaja con mi trabajo, podrás elegir un horario en mi calendario para una reunión de 30 minutos por Google Meet, donde definimos la propuesta y su alcance.</p>
+    <p>Trabajo con instituciones públicas, ONG y cooperación internacional en diseño muestral, análisis de encuestas complejas, líneas de base, evaluaciones y tableros de monitoreo.</p>
+    <div class="contact" style="display:block" id="contacto"><ul>
+      <li><span>Correo</span><span>ritaricaldi@gmail.com</span></li>
+      <li><span>LinkedIn</span><span>Rita Ricaldi <span class="flag">falta enlace</span></span></li>
+      <li><span>Ubicación</span><span>Lima, Perú</span></li>
+    </ul></div>
+  </div>
+  <div class="panel" id="qbox">
+    <form class="qf" id="qf" novalidate>
+      <label for="q_nom">Nombre<input type="text" id="q_nom" autocomplete="name" required></label>
+      <label for="q_mail">Correo institucional<input type="email" id="q_mail" autocomplete="email" required></label>
+      <label for="q_org">Institución<input type="text" id="q_org" autocomplete="organization" required></label>
+      <label for="q_tipo">Tipo de institución<select id="q_tipo" required><option value="">Elige una opción</option><option>Gobierno o sector público</option><option>Cooperación internacional o agencia ONU</option><option>ONG</option><option>Academia o investigación</option><option>Empresa privada</option><option value="natural">Persona natural o estudiante</option></select></label>
+      <label for="q_serv">Servicio que necesitas<select id="q_serv" required><option value="">Elige una opción</option><option>Análisis de encuestas nacionales (ENDES, ENAHO, ENARES)</option><option>Línea de base o evaluación</option><option>Diseño muestral</option><option>Series de tiempo y proyecciones</option><option>Tablero de monitoreo</option><option>Otro</option></select></label>
+      <label for="q_pres">Presupuesto aproximado<select id="q_pres" required><option value="">Elige una opción</option><option value="bajo">Menos de S/ 5 000</option><option>S/ 5 000 a 15 000</option><option>S/ 15 000 a 40 000</option><option>Más de S/ 40 000</option><option>Por definir en la convocatoria</option></select></label>
+      <label for="q_plazo" class="full">¿Cuándo empezaría el trabajo?<select id="q_plazo" required><option value="">Elige una opción</option><option>En el próximo mes</option><option>En 1 a 3 meses</option><option>En 3 a 6 meses</option><option value="explora">Solo estoy explorando</option></select></label>
+      <label for="q_desc" class="full">Cuéntame brevemente el proyecto<textarea id="q_desc" maxlength="1200"></textarea></label>
+      <label class="chk full" for="q_ok"><input type="checkbox" id="q_ok" required><span>Acepto que Rita Ricaldi guarde estos datos para responder a mi consulta.</span></label>
+      <input type="text" id="q_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <p class="err full" id="q_err" hidden></p>
+      <div class="full"><button class="btn" type="submit">Continuar</button></div>
+    </form>
+    <div class="out yes" id="q_yes" hidden>
+      <h3>Tu proyecto encaja. Elige un horario</h3>
+      <p style="margin:0">Reunión de 30 minutos por Google Meet para conversar la propuesta y su alcance. Recibirás la invitación en tu correo.</p>
+      <a class="btn" id="q_book" style="background:#fff;color:var(--strip);justify-self:start" href="#agenda">Ver horarios disponibles</a>
+      <p class="note" id="q_nobook" style="color:#d6ecee;margin:0" hidden>La agenda en línea aún no está activa. Escríbeme a ritaricaldi@gmail.com y coordinamos la fecha.</p>
+    </div>
+    <div class="out no" id="q_no" hidden>
+      <h3>Gracias por escribir</h3>
+      <p style="margin:0">Por ahora tu consulta no calza con una reunión de propuesta. Si tu proyecto avanza o tienes una duda puntual, escríbeme a ritaricaldi@gmail.com.</p>
+      <button class="btn alt" id="q_back" type="button" style="justify-self:start">Revisar mis respuestas</button>
+    </div>
+  </div>
+</div></section>
+
+
+
+<footer class="band" style="padding-block:24px"><div class="wrap">Rita Ricaldi · Médica cirujana y bioestadística · ritaricaldi@gmail.com · Lima, Perú</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cases=[
+ {y:'2025–2026',a:2025,b:2026,s:'ENARES',t:'Violencia contra niñas, niños y adolescentes (ENARES 2024)',c:'UNICEF',r:'Análisis secundario de la ENARES 2024 del INEI para estimar los indicadores de UNICEF. Desarrollo de la investigación y coautoría del informe “Crecer sin violencia”, publicado con el MIMP y el INEI.',g:['Muestreo complejo','ENARES','Informe publicado'],hot:1},
+ {y:'2022–2023',a:2022,b:2023,s:'PFSS',t:'Metas del programa de salud en comunidades indígenas amazónicas (PFSS)',c:'UNICEF',r:'Diseño metodológico y modelos ARIMA sobre registros HIS-MINSA de la DIRESA Ucayali (2018–2022) para estimar y proyectar indicadores. Python en Colab, BigQuery y SQL, y cinco visualizadores en Looker Studio.',g:['ARIMA','Python','BigQuery','Looker Studio']},
+ {y:'2020–2021',a:2020,b:2021,s:'Etnicidad',t:'Etnicidad y violencia en la escuela',c:'UNICEF',r:'Subanálisis de la línea de base con encuestas a 5016 estudiantes y 89 directores en siete distritos de Huancavelica, Lima, Loreto y Ucayali.',g:['Encuestas','Violencia escolar']},
+ {y:'2017–2018',a:2017,b:2018,s:'Niñez Amazonía',t:'Niñez y adolescencia en la Amazonía y líneas de base de adolescentes',c:'PRISMA – ATIPAY para UNICEF',r:'Estimaciones con ENDES y ENAHO 2008–2015 por sexo, ámbito, quintil y departamento, con intervalos de confianza, errores estándar y coeficientes de variación. Valores basales de salud y educación integrando HIS-MINSA, encuestas propias y ENAHO 2016.',g:['ENDES','ENAHO','Líneas de base']},
+ {y:'2013–2014',a:2013,b:2014,s:'PARSALUD',t:'Evaluación intermedia de PARSALUD II',c:'PRISMA',r:'Procesamiento de ENDES 2009–2013, algoritmos de cálculo y análisis de tendencias de indicadores de salud a nivel nacional y regional.',g:['ENDES','Evaluación']},
+ {y:'2012–2013',a:2012,b:2013,s:'EUROPAN',t:'Programa Articulado Nutricional (EUROPAN)',c:'ITF International Consulting · Unión Europea',r:'Indicadores con ENDES, ENAHO y registros del SIS para evaluar la política de reducción de la desnutrición crónica infantil, incluido el CRED en los 54 distritos priorizados.',g:['Desnutrición','SIS','ENAHO']},
+ {y:'2011–2013',a:2011,b:2013,s:'Tuberculosis',t:'Prevalencia y riesgo anual de infección por tuberculosis',c:'La Unión Internacional contra la Tuberculosis',r:'Estimaciones para Lima Metropolitana y Callao (2011) y nueve regiones (2012) con encuestas del INEI, como línea de base del componente de tuberculosis del MINSA. Protocolo, instrumentos, control de calidad de lectoras e informe final.',g:['Tuberculosis','Línea de base','Protocolo']},
+ {y:'2007',a:2007,b:2007,s:'MONIN',t:'Monitoreo Nacional de Indicadores Nutricionales (MONIN)',c:'CENAN – Instituto Nacional de Salud',r:'Consolidación y análisis ponderado de la encuesta MONIN 1996–2006, de diseño bietápico, y coautoría del artículo sobre su diseño.',g:['Nutrición','Diseño bietápico','Artículo']}
+];
+document.getElementById('cs').innerHTML=cases.map(c=>`<article class="case${c.hot?' hot':''}"><span class="yr">${esc(c.y)} · ${esc(c.c)}</span><h3>${esc(c.t)}</h3><p style="margin:0;color:var(--mut);font-size:15px">${esc(c.r)}</p><div class="tags" style="margin-top:auto">${c.g.map(x=>`<span>${esc(x)}</span>`).join('')}</div></article>`).join('');
+
+// Pega aquí el enlace de tu página de citas de Google Calendar y la URL de tu Apps Script
+const BOOK='https://calendar.app.google/vBhgpfEiEfeThC968';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbxfS5fvk5xNhD0W0CseNLtSInWV4O-3s1mZ9qzp59W03JBf9RxaD0dSQuB2t9EBjzuXPg/exec';
+const ids=['nom','mail','org','tipo','serv','pres','plazo','desc'];
+const $=id=>document.getElementById(id);
+let st={};try{st=JSON.parse(localStorage.getItem('rr_funnel')||'{}')}catch(e){}
+const VK='rr_vid';
+let vid='';try{vid=localStorage.getItem(VK)||'';if(!vid){vid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(VK,vid)}}catch(e){vid='anon'}
+const send=o=>{if(!ENDPOINT.startsWith('https://'))return;try{fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({vid,page:location.pathname,ref:document.referrer||''},o))}).catch(()=>{})}catch(e){}};
+const save=()=>{try{localStorage.setItem('rr_funnel',JSON.stringify(st))}catch(e){}};
+const mark=k=>{st.stages=st.stages||{};const day=new Date().toDateString();if(k==='v'?st.stages.v!==day:!st.stages[k]){st.stages[k]=k==='v'?day:Date.now();save();send({type:'event',stage:k})}};
+mark('v');
+$('qf').addEventListener('focusin',()=>mark('f'),{once:true});
+$('qf').addEventListener('submit',e=>{
+  e.preventDefault();
+  if($('q_hp').value)return;
+  const v={};ids.forEach(k=>v[k]=$('q_'+k).value.trim());
+  const er=$('q_err');
+  if(!v.nom||!v.org||!v.tipo||!v.serv||!v.pres||!v.plazo){er.textContent='Completa todos los campos.';er.hidden=false;return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.mail)){er.textContent='Revisa tu correo.';er.hidden=false;return}
+  if(!$('q_ok').checked){er.textContent='Marca la casilla de consentimiento para continuar.';er.hidden=false;return}
+  er.hidden=true;
+  const q=v.tipo!=='natural'&&v.pres!=='bajo'&&v.plazo!=='explora';
+  const txt=id=>$('q_'+id).selectedOptions[0].text;
+  mark('s');if(q)mark('q');
+  send({type:'lead',nom:v.nom,mail:v.mail,org:v.org,tipo:txt('tipo'),serv:v.serv,pres:txt('pres'),plazo:txt('plazo'),desc:v.desc,q});
+  $('qf').hidden=true;$(q?'q_yes':'q_no').hidden=false;
+  if(q){if(BOOK.startsWith('https://')){$('q_book').href=BOOK;$('q_book').target='_blank';$('q_book').rel='noopener'}else{$('q_book').hidden=true;$('q_nobook').hidden=false}}
+});
+$('q_book').addEventListener('click',()=>mark('b'));
+$('q_back').addEventListener('click',()=>{$('q_no').hidden=true;$('qf').hidden=false});
+const Y0=2007,NY=20;
+document.getElementById('tl').innerHTML=[...cases].reverse().map(c=>`<div class="seg${c.hot?' hot':''}" title="${esc(c.t)}" style="grid-column:${c.a-Y0+1}/span ${Math.max(2,c.b-c.a+1)}">${esc(c.s)} ${c.a===c.b?esc(c.a):''}</div>`).join('');
+document.getElementById('ax').innerHTML=Array.from({length:NY},(_,i)=>`<span>${Y0+i}</span>`).join('');
+const ind=[['Cree que madre o padre tiene derecho a golpear',46.3,39.8],['Reconoce su derecho a denunciar a quien le lastima',79.8,93.2],['Atribuye más tareas domésticas a las mujeres',88.4,87.3]];
+document.getElementById('db').innerHTML=ind.map(([l,a,b])=>{const lo=Math.min(a,b),hi=Math.max(a,b),close=hi-lo<8;return `<div><div class="lb">${esc(l)}</div><div class="tr"><div class="bar" style="width:${hi}%"></div><span class="dot" style="left:${a}%;background:var(--amber)"></span><span class="dot" style="left:${b}%;background:#fff"></span>${close?`<span class="v" style="left:${Math.max(18,Math.min(lo-10,82))}%">${a.toFixed(1).replace('.',',')} / ${b.toFixed(1).replace('.',',')} %</span>`:`<span class="v" style="left:${Math.max(10,a-(a<b?9:-9))}%">${a.toFixed(1).replace('.',',')} %</span><span class="v" style="left:${Math.min(90,b+(b>a?9:-9))}%">${b.toFixed(1).replace('.',',')} %</span>`}</div></div>`}).join('');
+}
+</script>
+</body>
+</html>
